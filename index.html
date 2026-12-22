@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff5a1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="فزعة">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>فزعة | طلبات الصيانة - نسخة تجريبية</title>
+<link rel="icon" href="img/icon192.png">
+<link rel="apple-touch-icon" href="img/touch.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<div id="stage">
+  <aside id="side-note">
+    <div class="sn-logo"><img src="img/icon192.png" alt=""></div>
+    <h1>فزعة</h1>
+    <h3>نسخة تجريبية تفاعلية</h3>
+    <p>تطبيق للعملاء فقط يسجلون منه طلبات الصيانة، والطلب يوصل للشركة على لوحة التحكم وواتساب، مع مراسلة العميل وتقييم الزيارة. منفصل تماماً عن تطبيق الفنيين.</p>
+    <div class="sn-list">
+      <div><i>1</i>سجّل طلب صيانة من «تطبيق العميل»</div>
+      <div><i>2</i>افتح «لوحة الشركة» وشوف الطلب وصل</div>
+      <div><i>3</i>عيّن الفني وحدّث الحالة وراسل العميل</div>
+      <div><i>4</i>ارجع للعميل وقيّم الزيارة بعد ما تخلص</div>
+    </div>
+  </aside>
+  <div id="phone">
+    <div id="app"></div>
+    <div id="sheet-root"></div>
+    <div id="toast"></div>
+  </div>
+</div>
+<script src="lib/leaflet.js"></script>
+<script src="js/core.js?v=1"></script>
+<script src="js/data.js?v=1"></script>
+<script src="js/cust.js?v=1"></script>
+<script src="js/dash.js?v=1"></script>
+<script src="js/boot.js?v=1"></script>
+</body>
+</html>
