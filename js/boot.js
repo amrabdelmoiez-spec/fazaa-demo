@@ -9,6 +9,6 @@
  M.nav.c=[{v:'splash',p:{}}];M.nav.a=[{v:S.admin.logged?'aHome':'aLogin',p:{}}];
  const q=new URLSearchParams(location.search);
  if(q.get('app')==='admin'){M.mode='a';$('#stage').classList.add('wide');$$('#switch button').forEach(b=>b.classList.toggle('on',b.dataset.m==='a'))}
- render('f');setTimeout(updSwitch,80);window.addEventListener('resize',updSwitch);
+ render('f');setTimeout(updSwitch,80);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(updSwitch);setTimeout(updSwitch,1500);window.addEventListener('resize',updSwitch);
  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
