@@ -283,7 +283,7 @@ h1,h2,h3,h4,b,.btn{font-family:var(--fh)}
 .rr-img{width:72px;height:72px;border-radius:17px;background-size:cover;background-position:center;position:relative;flex:none}
 .rr-img i{position:absolute;bottom:-5px;left:-5px;width:28px;height:28px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;border:2.5px solid #fff}.rr-img .ic{width:14px;height:14px}
 .rr-m{flex:1;display:grid;gap:4px;justify-items:start}.rr-m b{font-size:14px}.rr-m small{color:var(--mut);font-size:12px}
-.rq-hero{height:250px;margin-top:-58px;background-size:cover;background-position:center;position:relative;padding-top:58px;color:#fff;animation:kb 10s ease-out both}
+.rq-hero{height:250px;margin-top:-58px;background-size:cover;background-position:center;position:relative;padding-top:58px;color:#fff}
 .rq-ov{position:absolute;inset:0;background:linear-gradient(rgba(10,14,35,.25),rgba(10,14,35,.85))}
 .rq-hero .top{position:relative}
 .rq-h{position:absolute;bottom:40px;left:18px;right:18px;display:flex;gap:12px;align-items:center}
@@ -309,7 +309,7 @@ h1,h2,h3,h4,b,.btn{font-family:var(--fh)}
 .chat-scr{position:absolute;inset:0;display:flex;flex-direction:column;background:#f1ece4}
 .chat-scr .top{background:var(--bg);padding-top:62px;box-shadow:0 1px 0 var(--line)}
 .ch-t{display:flex;gap:10px;align-items:center}.ch-t b{display:block;font-size:15px}.ch-t small{display:block;font-size:11.5px;color:var(--ok);font-family:var(--fb);font-weight:500}
-.msgs{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.msgs{flex:1;min-height:0;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
 .day{align-self:center;background:rgba(255,255,255,.7);padding:5px 12px;border-radius:99px;font-size:11.5px;color:var(--mut);margin-bottom:6px}
 .msg{max-width:80%;animation:pop .3s both}.msg p{padding:10px 13px;border-radius:18px;line-height:1.65;font-size:14px}.msg em{display:block;font-style:normal;font-size:10.5px;color:var(--mut);margin-top:3px;padding:0 6px}
 .msg.me{align-self:flex-start}.msg.me p{background:linear-gradient(135deg,var(--o2),var(--o));color:#fff;border-bottom-right-radius:5px}
