@@ -69,7 +69,7 @@ const tFmt=ts=>{const d=new Date(ts);let h=d.getHours(),m=String(d.getMinutes())
 const ago=ts=>{const s=(Date.now()-ts)/1000;if(s<60)return 'الآن';if(s<3600)return 'قبل '+Math.floor(s/60)+' د';if(s<86400)return 'قبل '+Math.floor(s/3600)+' س';if(s<172800)return 'أمس';return dFmt(ts)};
 const uid=()=>Math.random().toString(36).slice(2,9);
 const H=3600e3,D=24*H;
-const phoneFmt=p=>{p=String(p||'').replace(/\D/g,'');if(p.startsWith('966'))p=p.slice(3);if(p.startsWith('0'))p=p.slice(1);return '+966 '+p.slice(0,2)+' '+p.slice(2,5)+' '+p.slice(5)};
+const phoneFmt=p=>{p=String(p||'').replace(/\D/g,'');if(p.startsWith('966'))p=p.slice(3);if(p.startsWith('0'))p=p.slice(1);return '\u2066+966 '+p.slice(0,2)+' '+p.slice(2,5)+' '+p.slice(5)+'\u2069'};
 const phoneIntl=p=>{p=String(p||'').replace(/\D/g,'');if(p.startsWith('966'))return p;if(p.startsWith('0'))p=p.slice(1);return '966'+p};
 
 /* ---------- store ---------- */
@@ -103,7 +103,7 @@ function ting(){if(S&&S.settings.mute)return;try{AC=AC||new (window.AudioContext
 
 function confetti(){const c=$('#fx');if(!c||!c.getContext)return;const ph=$('#phone');c.width=ph.clientWidth;c.height=ph.clientHeight;const x=c.getContext('2d');if(!x)return;const cols=['#ff5a1f','#ffb020','#1f2a5c','#22c58b','#ffffff','#3b82f6'];const ps=Array.from({length:120},()=>({x:c.width/2,y:c.height*.42,vx:(Math.random()-.5)*13,vy:Math.random()*-13-3,r:Math.random()*6+3,c:cols[Math.random()*cols.length|0],a:Math.random()*6,s:(Math.random()-.5)*.3}));let n=0;c.classList.add('on');(function f(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.vy+=.38;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++n<120)requestAnimationFrame(f);else{x.clearRect(0,0,c.width,c.height);c.classList.remove('on')}})()}
 
-function countUp(root){$$('[data-count]',root).forEach(el=>{const to=+el.dataset.count,dec=+(el.dataset.dec||0);const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=nf(to*e,dec);if(k<1)requestAnimationFrame(f)})(t0)})}
+function countUp(root){$$('[data-count]',root).forEach(el=>{const to=+el.dataset.count,dec=+(el.dataset.dec||0);const t0=performance.now();(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/900)),e=1-Math.pow(1-k,3);el.textContent=nf(to*e,dec);if(k<1)requestAnimationFrame(f)})(t0)})}
 
 /* ---------- sheets ---------- */
 let sheetT;
@@ -137,8 +137,8 @@ const J=o=>esc(JSON.stringify(o));
 
 /* ---------- mode switch ---------- */
 function setMode(m){if(M.mode===m)return;closeSheet();M.mode=m;$$('#switch button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#stage').classList.toggle('wide',m==='a');$('#phone').classList.add('flip');setTimeout(()=>{render('n');$('#phone').classList.remove('flip');updSwitch()},240);updSwitch()}
-function updSwitch(){const on=$('#switch button.on'),pill=$('#switch .pill');if(on&&pill){pill.style.width=on.offsetWidth+'px';pill.style.transform=`translateX(${on.offsetLeft-4}px)`}}
-function updBadges(){const d=$('#switch .dot');if(!d)return;const nA=S.reqs.filter(r=>r.unreadA).length,nC=S.reqs.filter(r=>r.phone===S.me.phone&&r.unreadC).length+S.notifs.filter(n=>!n.read).length;const n=M.mode==='c'?nA:nC;d.textContent=n||'';d.classList.toggle('on',n>0);d.style.left=M.mode==='c'?'auto':'';d.dataset.side=M.mode}
+function updSwitch(){const on=$('#switch button.on'),pill=$('#switch .pill');if(on&&pill){pill.style.width=on.offsetWidth+'px';pill.style.left=on.offsetLeft+'px'}}
+function updBadges(){const d=$('#switch .dot');if(!d)return;const nA=S.reqs.filter(r=>r.unreadA).length,nC=S.reqs.filter(r=>r.phone===S.me.phone&&r.unreadC).length+S.notifs.filter(n=>!n.read).length;const n=M.mode==='c'?nA:nC;d.textContent=n||'';d.classList.toggle('on',n>0);d.dataset.side=M.mode}
 
 /* ---------- live events between the two apps ---------- */
 function notifyC(title,body,rid){S.notifs.unshift({id:uid(),title,body,rid,ts:Date.now(),read:false});save();if(M.mode==='c'){ting();banner(title,body,rid)}updBadges()}

@@ -46,12 +46,12 @@ V.cOtp.after=(p,el)=>{const bx=$$('.otp-boxes i',el);'1234'.split('').forEach((d
 /* ---------- home ---------- */
 V.cHome=()=>{const a=activeReq(),rr=toRate();const first=S.me.name.split(' ')[0];
  return `<div class="cbody">
- <header class="hh"><div><small>مساء الخير ☀️</small><h1>${esc(first)}</h1></div>
+ <header class="hh"><div><small>${new Date().getHours()<12?'صباح الخير ☀️':'مساء الخير 🌙'}</small><h1>${esc(first)}</h1></div>
   <button class="loc-chip tap" data-go="cMe">${ic('pin')}<span>${esc(S.me.addr[0]?S.me.addr[0].district:'حدد موقعك')}</span></button></header>
  <section class="hero tap" data-go="cNew"><div class="hero-img" style="background-image:url(img/tech.jpg)"></div><div class="hero-glass">
   <span class="pill-w">${ic('bolt')} نوصلك بأسرع وقت</span><h2>عندك عطل؟<br>اطلب فني الحين</h2><span class="btn wht">سجّل طلب صيانة ${ic('chev')}</span></div></section>
  ${a?activeCard(a):''}
- ${rr?`<section class="rate-card tap" data-go="cRate" data-p='${J({id:rr.id})}'><div class="rc-stars">${'★★★★★'}</div><div><b>كيف كانت زيارة فني ${esc(svcOf(rr.svc).n)}؟</b><span>طلب #${rr.no} · قيّم الزيارة في ثواني</span></div>${ic('chev')}</section>`:''}
+ ${rr?`<section class="rate-card tap" data-go="cRate" data-p='${J({id:rr.id})}'><div class="rc-stars">${'★★★★★'}</div><div><b>كيف كانت زيارة فني ${esc(svcOf(rr.svc).n)}؟</b><span>طلب <span class="ltr">#${rr.no}</span> · قيّم الزيارة في ثواني</span></div>${ic('chev')}</section>`:''}
  <div class="sec-h"><h3>وش تحتاج نصلح لك؟</h3></div>
  <div class="svc-grid">${S.svcs.map((s,k)=>`<button class="svc tap" style="--c:${s.col};animation-delay:${k*60}ms" data-go="cNew" data-p='${J({svc:s.id})}'><div class="svc-img" style="background-image:url(${s.img})"></div><div class="svc-ov"></div><span class="svc-ic">${ic(s.i)}</span><b>${s.n}</b></button>`).join('')}</div>
  <div class="sec-h"><h3>كيف يشتغل التطبيق؟</h3></div>
@@ -59,7 +59,7 @@ V.cHome=()=>{const a=activeReq(),rr=toRate();const first=S.me.name.split(' ')[0]
  <div class="trust"><div><b data-count="4.8" data-dec="1">0</b><small>تقييم العملاء</small></div><div><b data-count="1295">0</b><small>زيارة مكتملة</small></div><div><b>45 د</b><small>متوسط الوصول</small></div></div>
  </div>${cNav('cHome')}`};
 function activeCard(r){const st=ST[r.status],sv=svcOf(r.svc),t=techOf(r.tech);const k=st.step;
- return `<section class="live tap" data-go="cReq" data-p='${J({id:r.id})}'><div class="lv-top"><span class="lv-dot"></span><b>طلبك الحالي · #${r.no}</b>${r.unreadC?`<i class="nb">جديد</i>`:''}</div>
+ return `<section class="live tap" data-go="cReq" data-p='${J({id:r.id})}'><div class="lv-top"><span class="lv-dot"></span><b>طلبك الحالي · <span class="ltr">#${r.no}</span></b>${r.unreadC?`<i class="nb">جديد</i>`:''}</div>
  <div class="lv-row"><span class="lv-ic" style="--c:${sv.col}">${ic(sv.i)}</span><div><b>${sv.n} · ${esc(r.issue)}</b><small>${st.t}${t?' · '+esc(t.n):''}</small></div></div>
  <div class="lv-track">${FLOW.map((s,i)=>`<i class="${i<=k?'on':''} ${i===k?'now':''}"></i>`).join('')}</div>
  <div class="lv-lbl"><span>استلام</span><span>تأكيد</span><span>بالطريق</span><span>صيانة</span><span>تم</span></div></section>`}
@@ -85,7 +85,7 @@ V.cNew=(p)=>{const d=draft({...p,fresh:!p._init&&(p.svc!==undefined||!M.draft||M
    <div><span>الموقع</span><b>${esc(d.loc.district)}</b></div>
    <div><span>الصور</span><b>${d.photos.length?d.photos.length+' صورة':'بدون'}</b></div>
    <div><span>رسوم الكشف</span><b>${S.settings.fee} ر.س <small>تُخصم من قيمة الإصلاح</small></b></div></div>
-  <div class="chan-note">${ic('send')} طلبك يوصل للشركة مباشرة على ${S.settings.chDash?'<b>لوحة التحكم</b>':''}${S.settings.chDash&&S.settings.chWa?' و':''}${S.settings.chWa?'<b>واتساب</b>':''}</div>`}
+  <div class="chan-note">${ic('send')} طلبك يوصل للشركة مباشرة على ${[S.settings.chDash?'<b>لوحة التحكم</b>':'',S.settings.chWa?'<b>واتساب</b>':''].filter(Boolean).join(' و')}</div>`}
  return `${topbar('طلب صيانة جديد')}${prog}<div class="pad wz">${body}</div>
   <div class="foot"><button class="btn pri big" id="nx">${step<3?'التالي':'إرسال الطلب'} ${ic(step<3?'chev':'send')}</button></div>`};
 V.cNew.after=(p,el)=>{const d=M.draft,step=p.step||1;
@@ -95,7 +95,7 @@ V.cNew.after=(p,el)=>{const d=M.draft,step=p.step||1;
   $$('[data-rm]',el).forEach(b=>b.onclick=()=>{d.notes=$('#notes',el).value;d.photos.splice(+b.dataset.rm,1);replace('cNew',{step:1})});
   const pf=$('#pf',el);if(pf)pf.onchange=async()=>{d.notes=$('#notes',el).value;for(const f of [...pf.files].slice(0,4-d.photos.length)){try{d.photos.push(await shrink(f))}catch(e){}}replace('cNew',{step:1})};
   nx.onclick=()=>{d.notes=$('#notes',el).value.trim();if(!d.svc){toast('اختار نوع الخدمة');return}if(!d.issue){toast('اختار وش المشكلة');return}go('cNew',{step:2})}}
- if(step===2){const m=mkMap($('#pickmap',el),d.loc.lat,d.loc.lng,{zoom:16,pick:true});
+ if(step===2){const m=mkMap($('#pickmap',el),d.loc.lat,d.loc.lng,{zoom:15,pick:true});
   const upd=(lat,lng)=>{d.loc.lat=lat;d.loc.lng=lng;d.loc.district=nearestDistrict(lat,lng);$('#dist',el).textContent=d.loc.district;$('#coords',el).textContent=lat.toFixed(5)+', '+lng.toFixed(5)};
   if(m){m.on('movestart',()=>el.querySelector('.map-pin').classList.add('up'));m.on('moveend',()=>{el.querySelector('.map-pin').classList.remove('up');const c=m.getCenter();upd(c.lat,c.lng)})}
   $('#gps',el).onclick=()=>{if(!navigator.geolocation){toast('الموقع غير متاح في هذا الجهاز');return}toast('جاري تحديد موقعك…');navigator.geolocation.getCurrentPosition(ps=>{const {latitude:a,longitude:b}=ps.coords;if(m)m.setView([a,b],17);upd(a,b);toast('تم تحديد موقعك ✅')},()=>toast('ما قدرنا نوصل لموقعك، حرّك الخريطة يدوياً'),{timeout:8000})};
@@ -132,11 +132,11 @@ V.cReqs=(p)=>{const tab=p.tab||'now';const all=myReqs();const list=all.filter(r=
  <div class="rlist">${list.length?list.map((r,k)=>reqRow(r,k)).join(''):`<div class="empty">${ic('inbox')}<b>${tab==='now'?'ما عندك طلبات حالية':'ما فيه طلبات سابقة'}</b><button class="btn pri" data-go="cNew">سجّل طلب صيانة</button></div>`}</div></div>${cNav('cReqs')}`};
 V.cReqs.after=(p,el)=>{$$('.seg button',el).forEach(b=>b.onclick=()=>replace('cReqs',{tab:b.dataset.t}))};
 function reqRow(r,k=0){const sv=svcOf(r.svc);return `<button class="rrow tap" style="animation-delay:${k*50}ms" data-go="cReq" data-p='${J({id:r.id})}'><span class="rr-img" style="background-image:url(${sv.img})"><i style="--c:${sv.col}">${ic(sv.i)}</i></span>
- <div class="rr-m"><b>${esc(sv.n)} · ${esc(r.issue)}</b><small>#${r.no} · ${ago(r.created)}</small>${stBadge(r.status)}</div>${r.unreadC?'<i class="nb">جديد</i>':''}${r.status==='done'&&!r.rating?'<i class="nb amber">قيّم</i>':''}</button>`}
+ <div class="rr-m"><b>${esc(sv.n)} · ${esc(r.issue)}</b><small><span class="ltr">#${r.no}</span> · ${ago(r.created)}</small>${stBadge(r.status)}</div>${r.unreadC?'<i class="nb">جديد</i>':''}${r.status==='done'&&!r.rating?'<i class="nb amber">قيّم</i>':''}</button>`}
 
 V.cReq=(p)=>{const r=S.reqs.find(x=>x.id===p.id);if(!r)return topbar('الطلب');const sv=svcOf(r.svc),t=techOf(r.tech),k=ST[r.status].step;
  const tl=FLOW.map((s,i)=>{const e=r.tl.find(x=>x.s===s);return `<div class="tl-i ${i<=k?'on':''} ${i===k?'now':''}"><span>${ic(ST[s].i)}</span><div><b>${ST[s].t}</b><small>${e?dFmt(e.ts)+' · '+tFmt(e.ts):'—'}</small></div></div>`}).join('');
- return `<div class="rq-hero" style="background-image:url(${sv.img})"><div class="rq-ov"></div><div class="top glass">${'<button class="ib tap" data-back>'+ic('back')+'</button>'}<h2>طلب #${r.no}</h2><div class="top-x"></div></div>
+ return `<div class="rq-hero" style="background-image:url(${sv.img})"><div class="rq-ov"></div><div class="top glass">${'<button class="ib tap" data-back>'+ic('back')+'</button>'}<h2>طلب <span class="ltr">#${r.no}</span></h2><div class="top-x"></div></div>
  <div class="rq-h"><span class="lv-ic" style="--c:${sv.col}">${ic(sv.i)}</span><div><h1>${esc(sv.n)}</h1><p>${esc(r.issue)}</p></div>${stBadge(r.status)}</div></div>
  <div class="pad rq">
  ${r.status==='cancel'?`<div class="note-bad">${ic('x')} تم إلغاء هذا الطلب</div>`:`<div class="card"><h4>حالة الطلب</h4><div class="tl">${tl}</div></div>`}
@@ -157,7 +157,7 @@ const stars=n=>[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}">★</i>`).join('')
 
 /* ---------- chat ---------- */
 function chatHtml(r,side){return r.msgs.map(m=>`<div class="msg ${m.f===side?'me':'them'}"><p>${esc(m.t)}</p><em>${tFmt(m.ts)}${m.f===side?' ✓✓':''}</em></div>`).join('')}
-V.cChat=(p)=>{const r=S.reqs.find(x=>x.id===p.id);return `<div class="chat-scr">${topbar(`<span class="ch-t">${logoMark(30)}<span><b>${esc(S.settings.company)}</b><small>طلب #${r.no} · نرد عادة خلال دقائق</small></span></span>`)}
+V.cChat=(p)=>{const r=S.reqs.find(x=>x.id===p.id);return `<div class="chat-scr">${topbar(`<span class="ch-t">${logoMark(30)}<span><b>${esc(S.settings.company)}</b><small>طلب <span class="ltr">#${r.no}</span> · نرد عادة خلال دقائق</small></span></span>`)}
  <div class="msgs" id="msgs"><div class="day">${esc(svcOf(r.svc).n)} · ${esc(r.issue)}</div>${chatHtml(r,'c')}</div>
  <div class="quick">${['متى يوصل الفني؟','أبي أغيّر الموعد','عندي صور إضافية'].map(q=>`<button class="chip" data-q="${q}">${q}</button>`).join('')}</div>
  <div class="composer"><input id="mi" placeholder="اكتب رسالتك…"><button class="send tap" id="ms">${ic('send')}</button></div></div>`};
@@ -170,7 +170,7 @@ function autoReply(t,r){const tn=techOf(r.tech);if(/متى|يوصل|وين/.test
 
 /* ---------- rating ---------- */
 V.cRate=(p)=>{const r=S.reqs.find(x=>x.id===p.id);const t=techOf(r.tech);M.rate={s:0,tags:[]};return `${topbar('تقييم الزيارة')}<div class="pad rate">
- <div class="rt-av">${t?esc(t.n.split(' ').map(x=>x[0]).join('')):ic('user')}</div><h2>كيف كانت زيارة ${t?esc(t.n):'الفني'}؟</h2><p class="muted">${esc(svcOf(r.svc).n)} · طلب #${r.no}</p>
+ <div class="rt-av">${t?esc(t.n.split(' ').map(x=>x[0]).join('')):ic('user')}</div><h2>كيف كانت زيارة ${t?esc(t.n):'الفني'}؟</h2><p class="muted">${esc(svcOf(r.svc).n)} · طلب <span class="ltr">#${r.no}</span></p>
  <div class="big-stars">${[1,2,3,4,5].map(i=>`<button data-s="${i}">★</button>`).join('')}</div><p class="rt-word" id="rw">اضغط على النجوم</p>
  <div class="chips c" id="tags">${RTAGS.map(x=>`<button class="chip" data-tag="${x}">${x}</button>`).join('')}</div>
  <textarea class="in ta" id="rc" placeholder="اكتب ملاحظتك (اختياري)"></textarea></div>

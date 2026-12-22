@@ -31,9 +31,9 @@ V.aHome=()=>{const R=S.reqs,now=Date.now();const rated=R.filter(r=>r.rating);con
  <section class="acard"><div class="ac-h"><h3>${ic('chart')} الطلبات آخر 7 أيام</h3></div><div class="bars">${days.map((d,i)=>`<div><i style="--h:${mx?d.n/mx*100:0}%;animation-delay:${i*60}ms"><em>${d.n}</em></i><span>${d.l}</span></div>`).join('')}</div></section>
  <section class="acard"><div class="ac-h"><h3>${ic('grid')} حسب الخدمة</h3></div><div class="donut"><svg viewBox="0 0 42 42">${donut}<circle cx="21" cy="21" r="11" fill="var(--card)"/></svg><div class="leg">${bySvc.map(x=>`<div><i style="background:${x.s.col}"></i>${x.s.n}<b>${x.n}</b></div>`).join('')}</div></div></section>
  <section class="acard chans"><div class="ac-h"><h3>${ic('link')} قنوات استقبال الطلبات</h3></div>
-  <div class="chn ${S.settings.chDash?'ok':''}">${ic('grid')}<div><b>لوحة التحكم</b><small>الطلبات توصل هنا لحظياً</small></div><i></i></div>
-  <div class="chn ${S.settings.chWa?'ok':''}">${ic('wa')}<div><b>واتساب الشركة</b><small class="ltr">${phoneFmt(S.settings.wa)}</small></div><i></i></div>
-  <div class="chn ok">${ic('crm')}<div><b>ربط مع نظام CRM</b><small>الطلب ينتقل لتطبيق الفنيين عندكم</small></div><i></i></div></section></div>`,'نظرة عامة')};
+  <div class="chn ${S.settings.chDash?'on':''}">${ic('grid')}<div><b>لوحة التحكم</b><small>الطلبات توصل هنا لحظياً</small></div><i></i></div>
+  <div class="chn ${S.settings.chWa?'on':''}">${ic('wa')}<div><b>واتساب الشركة</b><small class="ltr">${phoneFmt(S.settings.wa)}</small></div><i></i></div>
+  <div class="chn on">${ic('crm')}<div><b>ربط مع نظام CRM</b><small>الطلب ينتقل لتطبيق الفنيين عندكم</small></div><i></i></div></section></div>`,'نظرة عامة')};
 V.aHome.after=(p,el)=>aAfter(el);
 function arc(a0,a1,c){const r=15.9,C=2*Math.PI*r;return `<circle cx="21" cy="21" r="${r}" fill="none" stroke="${c}" stroke-width="6" stroke-dasharray="${(a1-a0)*C} ${C}" stroke-dashoffset="${-a0*C}" transform="rotate(-90 21 21)"/>`}
 function aRow(r){const sv=svcOf(r.svc);return `<button class="arow tap ${r.unreadA?'fresh':''}" data-go="aReq" data-p='${J({id:r.id})}'><span class="ar-ic" style="--c:${sv.col}">${ic(sv.i)}</span><div class="ar-m"><b>${esc(r.name)}</b><small>${esc(sv.n)} · ${esc(r.issue)} · ${esc(r.loc.district)}</small></div><div class="ar-e">${stBadge(r.status)}<small>${ago(r.created)}</small></div>${r.unreadA?'<i class="pulse"></i>':''}</button>`}
@@ -72,7 +72,7 @@ V.aReq=(p)=>{const r=S.reqs.find(x=>x.id===p.id);if(!r)return aShell('aReqs','',
   <div class="composer dk"><input id="mi" placeholder="اكتب رسالة للعميل…"><button class="send tap" id="ms">${ic('send')}</button></div></section>
  ${r.rating?`<section class="acard"><div class="ac-h"><h3>${ic('star')} تقييم العميل</h3><small class="muted">${ago(r.rating.ts)}</small></div><div class="stars-s">${stars(r.rating.s)}</div>${r.rating.tags.length?`<div class="chips sm">${r.rating.tags.map(x=>`<span class="chip on">${esc(x)}</span>`).join('')}</div>`:''}${r.rating.c?`<p class="quote">“${esc(r.rating.c)}”</p>`:''}</section>`:(r.status==='done'?`<section class="acard"><p class="muted">${ic('clock')} أرسلنا للعميل طلب تقييم الزيارة، بانتظار رده</p></section>`:'')}
  <section class="acard"><div class="ac-h"><h3>${ic('wa')} نسخة الواتساب</h3></div><div class="wa-bub dk">${waText(r).replace(/\n/g,'<br>')}</div><button class="btn ghost dk sm" id="wa">${ic('wa')} جرّب الإرسال لواتساب</button></section>
- </div></div>`,'طلب #'+r.no)};
+ </div></div>`,'طلب <span class="ltr">#'+r.no+'</span>')};
 V.aReq.after=(p,el)=>{aAfter(el);const r=S.reqs.find(x=>x.id===p.id);if(!r)return;if(r.unreadA){r.unreadA=false;save();updBadges()}
  const m=mkMap($('#amap',el),r.loc.lat,r.loc.lng,{zoom:15,marker:true});el._cleanup=()=>m&&m.remove();
  const box=$('#msgs',el);box.scrollTop=1e5;
@@ -87,7 +87,7 @@ function setStatus(r,to){r.status=to;r.tl.push({s:to,ts:Date.now()});r.unreadC=t
 
 /* ---------- chats ---------- */
 V.aChats=()=>{const L=S.reqs.filter(r=>r.msgs.length).sort((a,b)=>b.msgs[b.msgs.length-1].ts-a.msgs[a.msgs.length-1].ts);
- return aShell('aChats',`<div class="acard clist">${L.map(r=>{const lm=r.msgs[r.msgs.length-1];const un=r.unreadA&&lm.f==='c';return `<button class="crow tap ${un?'un':''}" data-go="aReq" data-p='${J({id:r.id})}'><div class="av">${esc(r.name.split(' ').map(x=>x[0]).slice(0,2).join(''))}</div><div><b>${esc(r.name)} <small>· #${r.no}</small></b><p>${lm.f==='a'?'أنت: ':''}${esc(lm.t)}</p></div><small>${ago(lm.ts)}</small>${un?'<i class="pulse"></i>':''}</button>`}).join('')||`<div class="empty">${ic('chat')}<b>لا توجد محادثات</b></div>`}</div>`,'الرسائل')};
+ return aShell('aChats',`<div class="acard clist">${L.map(r=>{const lm=r.msgs[r.msgs.length-1];const un=r.unreadA&&lm.f==='c';return `<button class="crow tap ${un?'un':''}" data-go="aReq" data-p='${J({id:r.id})}'><div class="av">${esc(r.name.split(' ').map(x=>x[0]).slice(0,2).join(''))}</div><div><b>${esc(r.name)} <small>· <span class="ltr">#${r.no}</span></small></b><p>${lm.f==='a'?'أنت: ':''}${esc(lm.t)}</p></div><small>${ago(lm.ts)}</small>${un?'<i class="pulse"></i>':''}</button>`}).join('')||`<div class="empty">${ic('chat')}<b>لا توجد محادثات</b></div>`}</div>`,'الرسائل')};
 V.aChats.after=(p,el)=>aAfter(el);
 
 /* ---------- ratings ---------- */
