@@ -1,15 +1,15 @@
-@font-face{font-family:Alx;src:url(fonts/alexandria-arabic-500-normal.woff2) format('woff2');font-weight:500;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:Alx;src:url(fonts/alexandria-arabic-700-normal.woff2) format('woff2');font-weight:700;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:Alx;src:url(fonts/alexandria-arabic-800-normal.woff2) format('woff2');font-weight:800;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:Alx;src:url(fonts/alexandria-latin-500-normal.woff2) format('woff2');font-weight:500}
-@font-face{font-family:Alx;src:url(fonts/alexandria-latin-700-normal.woff2) format('woff2');font-weight:700}
-@font-face{font-family:Alx;src:url(fonts/alexandria-latin-800-normal.woff2) format('woff2');font-weight:800}
-@font-face{font-family:Taj;src:url(fonts/tajawal-arabic-400-normal.woff2) format('woff2');font-weight:400;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:Taj;src:url(fonts/tajawal-arabic-500-normal.woff2) format('woff2');font-weight:500;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:Taj;src:url(fonts/tajawal-arabic-700-normal.woff2) format('woff2');font-weight:700;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:Taj;src:url(fonts/tajawal-latin-400-normal.woff2) format('woff2');font-weight:400}
-@font-face{font-family:Taj;src:url(fonts/tajawal-latin-500-normal.woff2) format('woff2');font-weight:500}
-@font-face{font-family:Taj;src:url(fonts/tajawal-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Alx;src:url(fonts/alexandria-arabic-500-normal.woff2) format('woff2');font-display:swap;font-weight:500;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Alx;src:url(fonts/alexandria-arabic-700-normal.woff2) format('woff2');font-display:swap;font-weight:700;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Alx;src:url(fonts/alexandria-arabic-800-normal.woff2) format('woff2');font-display:swap;font-weight:800;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Alx;src:url(fonts/alexandria-latin-500-normal.woff2) format('woff2');font-display:swap;font-weight:500}
+@font-face{font-family:Alx;src:url(fonts/alexandria-latin-700-normal.woff2) format('woff2');font-display:swap;font-weight:700}
+@font-face{font-family:Alx;src:url(fonts/alexandria-latin-800-normal.woff2) format('woff2');font-display:swap;font-weight:800}
+@font-face{font-family:Taj;src:url(fonts/tajawal-arabic-400-normal.woff2) format('woff2');font-display:swap;font-weight:400;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Taj;src:url(fonts/tajawal-arabic-500-normal.woff2) format('woff2');font-display:swap;font-weight:500;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Taj;src:url(fonts/tajawal-arabic-700-normal.woff2) format('woff2');font-display:swap;font-weight:700;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Taj;src:url(fonts/tajawal-latin-400-normal.woff2) format('woff2');font-display:swap;font-weight:400}
+@font-face{font-family:Taj;src:url(fonts/tajawal-latin-500-normal.woff2) format('woff2');font-display:swap;font-weight:500}
+@font-face{font-family:Taj;src:url(fonts/tajawal-latin-700-normal.woff2) format('woff2');font-display:swap;font-weight:700}
 
 :root{--o:#ff5a1f;--o2:#ff8a3d;--o3:#ffe3d6;--ink:#141a33;--ink2:#2a3156;--bg:#f6f3ee;--card:#fff;--mut:#80859a;--line:#ece7df;--ok:#16b27a;--bad:#e5484d;--amber:#f5a300;--blue:#2f7cf6;
  --abg:#0b1022;--acard:#141a31;--aline:#232a47;--atx:#e9ebf6;--amut:#8f96b5;--r:22px;--sh:0 10px 30px -12px rgba(20,26,51,.25);--fh:Alx,Taj,system-ui,sans-serif;--fb:Taj,system-ui,sans-serif}
